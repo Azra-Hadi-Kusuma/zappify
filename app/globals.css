@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-geist-sans), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-void: #ffffff;
+  --color-mist: #f9fafb;
+  --color-ink: #0f172a;
+  --color-tech: #0088ff;
+  --color-core: #ff7902;
+  --color-core-deep: #ff7800;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(0, 136, 255, 0.16);
+  color: #0f172a;
+}
+
+/* ---- Core conversion gradient (reserved for primary CTAs) ---- */
+.bg-core-gradient {
+  background-image: linear-gradient(135deg, #ff7902 0%, #ff7800 100%);
+}
+
+/* ---- Subtle engineering grid ---- */
+.bg-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(15, 23, 42, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ---- Soft blue radial glow ---- */
+.bg-glow-tech {
+  background-image: radial-gradient(
+    closest-side,
+    rgba(0, 136, 255, 0.16),
+    rgba(0, 136, 255, 0)
+  );
+}
+
+/* ---- Horizontal fade masks ---- */
+.mask-fade-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ---- Logo marquee ---- */
+@keyframes zappify-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: zappify-marquee 36s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* ---- Paused marquee on hover ---- */
+.marquee-track:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* ---- Embla carousel ---- */
+.embla__viewport {
+  overflow: hidden;
+}
