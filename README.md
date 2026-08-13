@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zappify — Turn product signal into booked revenue
 
-## Getting Started
+**Zappify** is a customer activation engine for modern SaaS teams. Signal in, revenue out — on autopilot.
 
-First, run the development server:
+Landing page, waitlist with access codes + referral queue, and a live Early Access console built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS v4**, and **Three.js**.
+
+## Features
+
+- **Signal Console** — every account ranked by activation health, with live churn-risk scores
+- **Churn radar** — spot accounts about to leave before they go quiet
+- **Journey builder** — run unlimited plays (win-back, cross-sell, upgrade nudges) on autopilot
+- **Revenue ledger** — activation revenue tracked to the dollar
+- **Waitlist + referral queue** — every subscriber gets a unique access code (`ZAP-XXXX-XXXX`); each referred friend bumps them up the line
+- **Early Access console** — live queue position, invite code, and referral tracking
+- **3D interactive hero** — WebGL scene rendered with Three.js via React Three Fiber
+
+## Tech stack
+
+| Layer     | Tech                                              |
+| --------- | ------------------------------------------------- |
+| Framework | Next.js 16 (App Router, Turbopack)                |
+| UI        | React 19, Tailwind CSS v4, framer-motion          |
+| 3D        | Three.js, React Three Fiber, drei                 |
+| Data      | JSON file storage (dev) — swap for Postgres/Supabase in prod |
+| Email     | Resend (transactional, optional via `RESEND_API_KEY`) |
+| Validation| Zod                                                |
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables (optional)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Enable transactional email (confirmation with access code)
+RESEND_API_KEY=re_xxx
+RESEND_FROM=Zappify <waitlist@zappify.dev>
+```
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev     # development server
+npm run build   # production build
+npm run start   # start production server
+npm run lint    # ESLint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployed
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Live at: [https://zappify.vercel.app](https://zappify.vercel.app)
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT — free to use, modify, and ship.
